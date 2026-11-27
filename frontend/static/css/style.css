@@ -1,0 +1,5 @@
+.me{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--bs-primary);margin-bottom:1.25rem}
+.proj{border-left:3px solid var(--bs-primary);padding-left:1rem}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

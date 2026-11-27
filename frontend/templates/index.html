@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<header class="hero py-5">
+  <img class="me" src="{{ url_for('static', filename='img/profile.jpg') }}" alt="Atul Kumar" width="120" height="120">
+  <h1 class="display-4 fw-bold">Atul Kumar</h1>
+  <p class="lead col-lg-8 text-body-secondary">Python developer with a background in data science. I build web apps with Flask and SQL, and I’m looking for an internship.</p>
+  <a class="btn btn-primary me-2" href="#projects">See my projects</a>
+  <a class="btn btn-outline-primary" href="#contact">Get in touch</a>
+  <a class="btn btn-outline-secondary ms-2" href="https://github.com/atulkumar003" target="_blank" rel="noopener">GitHub</a>
+<a class="btn btn-outline-secondary ms-2" href="https://www.linkedin.com/in/atul-kumar-8735b7325/" target="_blank" rel="noopener">LinkedIn</a>
+</header>
+
+<section id="projects" class="py-5 border-top">
+  <h2 class="mb-4">Projects</h2>
+  {% for p in projects %}
+  <article class="proj mb-4">
+    <h3 class="h5">{{ p.title }}</h3>
+    <p class="text-body-secondary mb-2">{{ p.description }}</p>
+    <div class="mb-2">
+      {% for t in p.tech.split(',') %}<span class="badge text-bg-light border me-1">{{ t }}</span>{% endfor %}
+    </div>
+    {% if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener">Code on GitHub</a>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<section id="skills" class="py-5 border-top">
+  <h2 class="mb-4">Skills</h2>
+  <div class="row g-4">
+    {% for cat, names in skills.items() %}
+    <div class="col-md-4">
+      <h3 class="h6">{{ cat }}</h3>
+      <p class="text-body-secondary mb-0">{{ names | join(', ') }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="education" class="py-5 border-top">
+  <h2 class="mb-4">Education</h2>
+  <ul class="list-group list-group-flush mb-5">
+    <li class="list-group-item d-flex justify-content-between flex-wrap"><span>B.Sc in Data Science</span><small class="text-body-secondary">IIT Madras</small></li>
+  </ul>
+  <h2 class="mb-4">Certificates</h2>
+  <ul class="list-group list-group-flush">
+    {% for c in certificates %}
+    <li class="list-group-item d-flex justify-content-between flex-wrap"><span>{{ c.title }}</span><small class="text-body-secondary">{{ c.issuer }}, {{ c.year }}</small></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="contact" class="py-5 border-top">
+  <h2 class="mb-3">Contact</h2>
+  <p>Open to internships. Email:
+    <a href="mailto:atulkumar24193@gmail.com">atulkumar24193@gmail.com</a> ·
+    <a href="https://www.linkedin.com/in/atul-kumar-8735b7325/" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="https://github.com/atulkumar003" target="_blank" rel="noopener">GitHub</a></p>
+  <form id="contactForm" method="post" action="https://formspree.io/f/xkjranpp" class="col-lg-7" novalidate>
+    <div class="mb-3"><label class="form-label" for="name">Name</label><input class="form-control" id="name" name="name" required></div>
+    <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" required></div>
+    <div class="mb-3"><label class="form-label" for="body">Message</label><textarea class="form-control" id="body" name="body" rows="4" required></textarea></div>
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+</section>
+{% endblock %}
